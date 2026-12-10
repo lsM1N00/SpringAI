@@ -185,7 +185,6 @@ public class MovieService {
      * "마법이 아니라 자동화"임을 보여줄 때 사용하세요.
      */
     public String describeFormat() {
-
         return new BeanOutputConverter<>(Movie.class).getFormat();
     }
 

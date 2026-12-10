@@ -84,7 +84,6 @@ public class MovieController {
      */
     @GetMapping("/format")
     public String format() {
-
         return movieService.describeFormat();
     }
 
