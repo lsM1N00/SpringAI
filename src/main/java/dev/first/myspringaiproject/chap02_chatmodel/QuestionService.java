@@ -25,6 +25,7 @@ public class QuestionService {
         this.chatModel = chatModel;
     }
 
+    //POST 방식
     public Answer getAnswer(Question question) {
         System.out.println("I was called");
 
@@ -35,6 +36,8 @@ public class QuestionService {
         return new Answer(response.getResult().getOutput().getText());
     }
 
+    //GET 방식
+    //URL 길이 제한이 있어서 질문 길이 제한이 있다., & # + 한글 등은 URL 인코딩 필요
     public String getAnswer(String question) {
         System.out.println("현재 사용하는 ChatModel 구현체: " + chatModel.getClass().getName());
         System.out.println("현재 설정된 OpenAI 모델: " + modelName);
