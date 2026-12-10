@@ -15,6 +15,9 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api")
 public class ChatController {
+    // 한국어 응답을 강제하는 System Prompt
+    private static final String KOREAN_SYSTEM_PROMPT = "한국어로 답변하세요";
+
     private final ChatClient chatClient;
 
     public ChatController(ChatClient.Builder builder) {
@@ -50,6 +53,7 @@ public class ChatController {
      * 슬라이드 외 확장 — PromptTemplate으로 프롬프트 생성 후 호출
      * (PromptTemplate은 S03_Prompt_Engineering S8에서 본격적으로 다룸)
      * 테스트: GET http://localhost:8080/api/chat-with-prompt?subject=Spring Boot
+     * 외부 프롬프트를 가지고 와서 사용할때 쓰는 방식
      */
     @GetMapping("/chat-with-prompt")
     Map<String,String> chatWithPrompt(@RequestParam String subject) {
