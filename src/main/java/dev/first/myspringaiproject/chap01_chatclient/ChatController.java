@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api")
 public class ChatController {
@@ -28,7 +30,15 @@ public class ChatController {
         return chatClient.prompt().user(message).call().content();
     }
 
-
-
+    /**
+     * 슬라이드 외 확장 — 파라미터 바인딩 후 Map(JSON)으로 응답
+     * (변수 바인딩은 S03_Prompt_Engineering S8에서 본격적으로 다룸)
+     * 테스트: GET http://localhost:8080/api/mapresponse?topic=RAG
+     */
+    @GetMapping("/mapresponse")
+    Map<String,String> chat(@RequestParam String topic) {
+        var response = chatClient.prompt()
+                .user(u -> u.text("{topic}이란 무엇인지 말해 주세요.").param("topic", topic))
+    }
 
 }
