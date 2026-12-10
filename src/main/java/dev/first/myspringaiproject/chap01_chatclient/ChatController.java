@@ -1,6 +1,8 @@
 package dev.first.myspringaiproject.chap01_chatclient;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -39,6 +41,23 @@ public class ChatController {
     Map<String,String> chat(@RequestParam String topic) {
         var response = chatClient.prompt()
                 .user(u -> u.text("{topic}이란 무엇인지 말해 주세요.").param("topic", topic))
+                .call()
+                .content();
+        return Map.of("answer", response);
     }
+
+    /**
+     * 슬라이드 외 확장 — PromptTemplate으로 프롬프트 생성 후 호출
+     * (PromptTemplate은 S03_Prompt_Engineering S8에서 본격적으로 다룸)
+     * 테스트: GET http://localhost:8080/api/chat-with-prompt?subject=Spring Boot
+     */
+    @GetMapping("/chat-with-prompt")
+    Map<String,String> chatWithPrompt(@RequestParam String subject) {
+        PromptTemplate promptTemplate = new PromptTemplate("{subject}은 무엇인가요? ");
+        Prompt prompt = promptTemplate.create(Map.of("subject", subject));
+        String answer = chatClient.prompt(prompt).call().content();
+        return Map.of( "answer", answer);
+    }
+
 
 }
