@@ -29,13 +29,19 @@ public class PromptCaller {
 
     /** user 채널만 사용 */
     public String user(String userText) {
-        return text(chatClient.prompt().user(userText).call().chatResponse());
+        return text(chatClient.prompt()
+                .user(userText)
+                .call()
+                .chatResponse());
     }
 
     /** system + user — S6의 역할 분리 */
     public String systemAndUser(String systemText, String userText) {
-        return text(chatClient.prompt().system(systemText)
-                .user(userText).call().chatResponse());
+        return text(chatClient.prompt()
+                .system(systemText)
+                .user(userText)
+                .call()
+                .chatResponse());
     }
 
     /** 토큰 수(입력 · 출력 · 합계)까지 필요한 경우 */
