@@ -72,6 +72,8 @@ public class ChatConfig {
      *       그런 요청은 대화 ID 없이 기본 대화로 이력이 쌓이므로, 기억이 필요 없는 곳에서는
      *       ChatClient.Builder를 주입받아 별도 ChatClient를 만드는 것이 안전합니다. (예: MovieService)
      */
+
+    // 이거를 사용하려면 반드시 @Qualifier("memoryChatClient")를 해줘야한다.
     @Bean
     public ChatClient memoryChatClient(ChatClient.Builder builder, ChatMemory chatMemory) {
         return builder
