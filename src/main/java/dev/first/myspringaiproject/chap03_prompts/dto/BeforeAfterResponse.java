@@ -1,7 +1,5 @@
 package dev.first.myspringaiproject.chap03_prompts.dto;
 
-import com.openai.models.beta.agents.TokenUsage;
-
 /**
  * S5·S10·S12 — "Before vs After"를 한 번의 호출로 나란히 보여주기 위한 응답.
  * 토큰은 입력(prompt) · 출력(completion) · 합계(total)로 나눠 반환한다.
