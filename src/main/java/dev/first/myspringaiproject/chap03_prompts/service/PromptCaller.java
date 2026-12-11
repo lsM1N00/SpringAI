@@ -4,6 +4,7 @@ import dev.first.myspringaiproject.chap03_prompts.dto.TokenUsage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.stereotype.Component;
 
@@ -60,7 +61,7 @@ public class PromptCaller {
      * ChatReponse는 텍스트 외에 토큰사용량, 정상종료 여부, 메타데이터 등의 정보도 표시
      */
     private String text(ChatResponse response) {
-        var usage = response.getMetadata().getUsage();
+        Usage usage = response.getMetadata().getUsage();
         log.debug("model={} tokens(prompt/completion/total)={}/{}/{}",
                 response.getMetadata().getModel(),
                 usage.getPromptTokens(), usage.getCompletionTokens(), usage.getTotalTokens());
